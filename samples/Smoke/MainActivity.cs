@@ -21,6 +21,13 @@ public class MainActivity : ComponentActivity
 		using (var configuration = builder.Build())
 			Purchases.Configure(configuration);
 
+		if (Intent?.GetStringExtra("screen") == "customer-center")
+		{
+			StartActivity(RevenueCatCustomerCenter.CreateIntent(this));
+			Android.Util.Log.Info("RevenueCatUISmoke", "REVENUECATUI_NATIVE_SMOKE_OK customer-center");
+			return;
+		}
+
 		var root = new FrameLayout(this);
 		SetContentView(root);
 		var paywall = RevenueCatPaywall.CreateView(this, new SmokeListener(root), displayCloseButton: true);

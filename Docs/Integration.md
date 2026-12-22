@@ -3,7 +3,7 @@
 ## Install
 
 ```xml
-<PackageReference Include="Kapusch.RevenueCatUI.Android" Version="1.0.0" />
+<PackageReference Include="Kapusch.RevenueCatUI.Android" Version="1.1.0" />
 ```
 
 The package brings `Kebechet.Maui.RevenueCat.Android` in the matching version range and the Compose
@@ -55,3 +55,22 @@ Create it with an Activity context on the main thread; every listener call arriv
   (for example to close a sheet it opened).
 - Paywall language follows the core SDK's preferred UI locale
   (`Purchases.SharedInstance.OverridePreferredUILocale`, or the device language).
+
+## Show the Customer Center
+
+The [Customer Center](https://www.revenuecat.com/docs/tools/customer-center) is configured in the
+RevenueCat dashboard: management options, texts, colors, support email and support tickets.
+
+```csharp
+// Optional: events, through the core SDK's own listener.
+Purchases.SharedInstance.CustomerCenterListener = new CustomerCenterEvents();
+
+activity.StartActivity(RevenueCatCustomerCenter.CreateIntent(activity));
+```
+
+- purchases-ui declares the activity in its manifest, so nothing needs registering. It brings its own
+  top bar, handles the back action and closes itself.
+- Implement `ICustomerCenterListener` (core binding) for its events. `OnRestoreInitiated` holds the
+  restore until the given `Resume` is called.
+- It uses the device's light or dark mode. Its language follows the core SDK's preferred UI locale,
+  like the paywall.

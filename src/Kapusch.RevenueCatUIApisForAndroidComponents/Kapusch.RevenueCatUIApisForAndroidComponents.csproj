@@ -9,13 +9,13 @@
     <PackageId>Kapusch.RevenueCatUI.Android</PackageId>
     <AssemblyName>Kapusch.RevenueCatUI.Android</AssemblyName>
     <Authors>Kapusch</Authors>
-    <Version>1.0.0</Version>
-    <Description>Thin .NET Android interop for RevenueCat Paywalls (purchases-ui), on top of the Kebechet.Maui.RevenueCat.Android core binding.</Description>
+    <Version>1.1.0</Version>
+    <Description>Thin .NET Android interop for RevenueCat Paywalls and Customer Center (purchases-ui), on top of the Kebechet.Maui.RevenueCat.Android core binding.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/Kapusch/RevenueCatUIApisForAndroidComponents</RepositoryUrl>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <PackageReadmeFile>nuget-readme.md</PackageReadmeFile>
-    <PackageTags>revenuecat;paywall;revenuecatui;maui;android</PackageTags>
+    <PackageTags>revenuecat;paywall;customer-center;revenuecatui;maui;android</PackageTags>
     <PackageReleaseNotes>RevenueCat purchases-ui 10.16.1. See https://github.com/Kapusch/RevenueCatUIApisForAndroidComponents/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <IncludeSymbols>false</IncludeSymbols>
     <NoWarn>$(NoWarn);NU5128</NoWarn>
