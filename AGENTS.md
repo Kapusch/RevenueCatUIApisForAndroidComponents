@@ -16,7 +16,8 @@ consumer's AndroidX wave. Take every managed binding version from one dotnet/and
 release, keep the Compose BOM in `revenuecatuiinterop/build.gradle.kts` aligned with it, and
 pin shipped files in `DependencyLocks/native-artifacts.json`.
 
-The JNI facade is `com.kapusch.revenuecatui.androidinterop.PaywallInterop`. Change a
+The JNI facade is `PaywallInterop` and `CustomerCenterInterop` in
+`com.kapusch.revenuecatui.androidinterop`. Change a
 signature by adding a new method, never by editing an existing one; `scripts/verify-package.py`
 checks the managed lookups against the AAR. Verify a clean packed-package consumer and
 device/runtime semantics before claiming support.

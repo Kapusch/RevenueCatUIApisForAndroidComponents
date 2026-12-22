@@ -14,7 +14,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "src/Kapusch.RevenueCatUIApisForAndroidComponents"
 PACKAGE_ID = "Kapusch.RevenueCatUI.Android"
-FACADE_CLASS = "com/kapusch/revenuecatui/androidinterop/PaywallInterop"
 
 
 def main() -> int:
@@ -49,15 +48,23 @@ def main() -> int:
             archive.extract("native/aar/krcui-release.aar", temp)
             with zipfile.ZipFile(Path(temp) / "native/aar/krcui-release.aar") as aar:
                 aar.extract("classes.jar", temp)
-            javap = subprocess.check_output(
-                ["javap", "-s", "-cp", str(Path(temp) / "classes.jar"), FACADE_CLASS.replace("/", ".")], text=True
-            )
-    sources = "\n".join(p.read_text(encoding="utf-8") for p in PROJECT.rglob("*.cs") if "/obj/" not in str(p))
-    lookups = re.findall(r'(?:GetStaticMethodID\(\s*Class,\s*|CallBoolean\(\s*)"(\w+)",\s*"([^"]+)"', sources)
-    declared = set(re.findall(r"public static final \S+ (\w+)\([^)]*\);\n\s+descriptor: (\S+)", javap))
-    for name, signature in lookups:
-        if (name, signature) not in declared:
-            errors.append(f"JNI method {name}{signature} is not a public static method of {FACADE_CLASS}")
+            lookups = []
+            for path in sorted(p for p in PROJECT.rglob("*.cs") if "/obj/" not in str(p)):
+                source = path.read_text(encoding="utf-8")
+                facade = re.search(r'InteropClass = "([^"]+)"', source)
+                if not facade:
+                    continue
+                javap = subprocess.check_output(
+                    ["javap", "-s", "-cp", str(Path(temp) / "classes.jar"), facade.group(1).replace("/", ".")], text=True
+                )
+                declared = set(re.findall(r"public static final \S+ (\w+)\([^)]*\);\n\s+descriptor: (\S+)", javap))
+                found = re.findall(r'(?:GetStaticMethodID\(\s*Class,\s*|CallBoolean\(\s*)"(\w+)",\s*"([^"]+)"', source)
+                if not found:
+                    errors.append(f"no JNI lookups found in {path.name}")
+                for name, signature in found:
+                    if (name, signature) not in declared:
+                        errors.append(f"JNI method {name}{signature} is not a public static method of {facade.group(1)}")
+                lookups += found
     if not lookups:
         errors.append("no JNI lookups found in the managed sources")
 

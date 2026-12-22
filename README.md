@@ -1,11 +1,11 @@
 # RevenueCatUIApisForAndroidComponents
 
 Thin .NET 10 Android interop for [RevenueCat Paywalls](https://www.revenuecat.com/docs/tools/paywalls)
-(purchases-ui). NuGet ID: **Kapusch.RevenueCatUI.Android**.
+and the [Customer Center](https://www.revenuecat.com/docs/tools/customer-center) (purchases-ui). NuGet ID: **Kapusch.RevenueCatUI.Android**.
 
-Paywalls are designed in the RevenueCat dashboard and rendered natively by purchases-ui (Jetpack
+Paywalls and the Customer Center are designed in the RevenueCat dashboard and rendered natively by purchases-ui (Jetpack
 Compose). This package exposes RevenueCatUI's `PaywallView` and its `PaywallListener` to .NET,
-nothing more: it creates the view, forwards every listener call (including the purchase and restore
+and the intent of its Customer Center activity, nothing more: it creates the view, forwards every listener call (including the purchase and restore
 hooks that wait for an answer) and supports offering, close button and custom variable updates.
 Purchases are performed by the RevenueCat SDK; entitlement, navigation and analytics decisions stay
 in the app.
